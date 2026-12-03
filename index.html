@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b22">
+  <meta name="description" content="A little sky for the happy moments we share.">
+  <title>Shooting Star Moments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>Shooting Star <strong>Moments</strong></span></a>
+      <div class="header-actions">
+        <button id="open-qr" class="button qr-nav" type="button" aria-label="Open on a phone using a QR code">▦ <span>Open on phone</span></button>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" title="Toggle sound">♫ <span>Sound on</span></button>
+        <button id="open-post" class="button button-dark" type="button">Add your star <span aria-hidden="true">✳</span></button>
+      </div>  
+    </header>
+
+    <section class="sky-section" aria-labelledby="sky-title">
+      <div class="sky-intro">
+        <div><p class="eyebrow sky-eyebrow"><span></span> A LITTLE LIGHT, SHARED</p>
+          <h1 id="sky-title">Every happy moment deserves a place <em>in the sky.</em></h1></div>
+        <p>Take a breath, look up, and find a little joy. <span>✧ Tap a star to discover its story.</span></p>
+      </div>
+      <div id="sky" class="sky" aria-label="A shared sky of happy moments">
+        <div class="sky-grain" aria-hidden="true"></div>
+        <div class="sky-scene" aria-hidden="true">
+          <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="cloud cloud-three"></div>
+        </div>
+        <div id="sky-message" class="sky-message">Looking for stars...</div>
+        <div id="star-layer" class="star-layer"></div>
+      </div>
+      <div class="under-sky">
+        <div><span class="under-icon">✧</span><p><strong>A little wonder, just for you.</strong><br><span>Pick a star and discover a moment of joy.</span></p></div>
+      </div>
+      <div class="notice-row"><p id="status" class="status" role="status" aria-live="polite"></p><button id="view-last-star" class="button button-subtle view-last-star" type="button" hidden>✦ &nbsp; View your star</button></div>
+    </section>
+    <footer><span>✳</span> &nbsp; MADE FOR THE LITTLE THINGS <span>✳</span></footer>
+  </main>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-title">
+    <div class="dialog-top"><span class="dialog-sparkle" aria-hidden="true">✳</span><button id="close-qr" class="close-button" type="button" aria-label="Close">×</button></div>
+    <p class="eyebrow">SHARE THE SKY</p>
+    <h2 id="qr-title">Add a star from your phone.</h2>
+    <p class="dialog-subtitle">Scan this code with your phone camera. Your moment will appear in this sky for everyone.</p>
+    <div class="qr-frame"><canvas id="qr-canvas" role="img" aria-label="QR code to open the shared sky on a phone"></canvas></div>
+    <p id="qr-warning" class="qr-warning" role="status"></p>
+    <label class="qr-link-label" for="qr-url">Link to the same shared sky</label>
+    <div class="qr-link-row"><input id="qr-url" type="url" spellcheck="false" aria-label="Link to the same shared sky"><button id="update-qr" class="button button-subtle" type="button">Update QR</button></div>
+    <p class="qr-help">Use a link your phone can reach. If you change it, select Update QR.</p>
+    <button id="copy-qr-link" class="button button-dark qr-copy" type="button">Copy phone link</button>
+    <p id="qr-status" class="status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="post-dialog" class="post-dialog" aria-labelledby="post-title">
+    <div class="dialog-top"><span class="dialog-sparkle" aria-hidden="true">✳</span><button id="close-post" class="close-button" type="button" aria-label="Close">×</button></div>
+    <p class="eyebrow">A LITTLE LIGHT, SHARED</p>
+    <h2 id="post-title">Let a little joy shine.</h2>
+    <p class="dialog-subtitle">The smallest moments can light up someone's sky.</p>
+    <form id="post-form" class="composer">
+      <label for="moment-input">What made you smile?</label>
+      <textarea id="moment-input" maxlength="140" rows="4" placeholder="A little moment worth remembering..." required></textarea>
+      <div class="compose-tools">
+        <div class="emoji-area">
+          <button id="emoji-toggle" class="emoji-toggle" type="button" aria-expanded="false" aria-controls="emoji-picker">☺ &nbsp; Add an emoji</button>
+          <div id="emoji-picker" class="emoji-picker" role="group" aria-label="Choose an emoji" hidden>
+            <button type="button" data-emoji="😊" aria-label="Smiling face">😊</button><button type="button" data-emoji="🥰" aria-label="Smiling face with hearts">🥰</button><button type="button" data-emoji="😂" aria-label="Tears of joy">😂</button><button type="button" data-emoji="❤️" aria-label="Heart">❤️</button><button type="button" data-emoji="✨" aria-label="Sparkles">✨</button><button type="button" data-emoji="🌟" aria-label="Glowing star">🌟</button><button type="button" data-emoji="🌙" aria-label="Moon">🌙</button><button type="button" data-emoji="🎉" aria-label="Celebration">🎉</button><button type="button" data-emoji="🌻" aria-label="Sunflower">🌻</button><button type="button" data-emoji="🍕" aria-label="Pizza">🍕</button><button type="button" data-emoji="☀️" aria-label="Sun">☀️</button><button type="button" data-emoji="🙌" aria-label="Raised hands">🙌</button>
+          </div>
+        </div>
+        <span id="character-count">0 / 140</span>
+      </div>
+      <div class="photo-area">
+        <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+        <button id="choose-image" class="button button-subtle photo-button" type="button">▧ &nbsp; Add a photo <span>(optional)</span></button>
+        <p class="form-hint photo-hint">JPG, PNG or WebP · up to 2 MB · visible to everyone</p>
+        <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+          <img id="image-preview" alt="Preview of the image to share">
+          <button id="remove-image" class="button button-subtle" type="button">Remove photo</button>
+        </div>
+      </div>
+      <div class="name-row"><label for="name-input">Your name <span>(optional)</span></label><input id="name-input" maxlength="100" placeholder="Your name" autocomplete="nickname"></div>
+      <label class="anonymous-label"><input type="checkbox" id="anonymous-input"> <span>Share anonymously</span></label>
+      <p class="form-hint">No name? Your moment will appear as Anonymous.</p>
+      <p id="post-status" class="status" role="status" aria-live="polite"></p>
+      <button id="send-button" class="button button-dark send-button" type="submit">Send a star <span aria-hidden="true">✦</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="moment-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span class="dialog-sparkle" aria-hidden="true">✳</span><button id="close-dialog" class="close-button" type="button" aria-label="Close">×</button></div>
+    <p class="eyebrow">A LITTLE MOMENT OF JOY</p>
+    <h2 id="dialog-title"></h2>
+    <img id="moment-image" class="moment-image" alt="Image shared with this happy moment" hidden>
+    <p class="moment-meta"><span id="dialog-author"></span> <span aria-hidden="true">·</span> <time id="dialog-time"></time></p>
+    <div class="moment-actions"><button id="like-button" class="button button-subtle like-button" type="button" aria-pressed="false"><span id="like-icon">♡</span> <span id="like-count">0</span> likes</button><button id="download-card" class="button button-subtle" type="button" disabled>↓ &nbsp; Save star card</button></div>
+    <div class="reaction-heading"><h3>Leave a little feeling</h3><span>Choose one · tap again to undo</span></div>
+    <div id="reaction-list" class="reaction-list" role="group" aria-label="React to this moment">
+      <button class="reaction-button" type="button" data-reaction="heart" aria-label="React with love" aria-pressed="false">❤️ <span>0</span></button><button class="reaction-button" type="button" data-reaction="smile" aria-label="React with a smile" aria-pressed="false">😊 <span>0</span></button><button class="reaction-button" type="button" data-reaction="sparkle" aria-label="React with sparkle" aria-pressed="false">✨ <span>0</span></button><button class="reaction-button" type="button" data-reaction="celebrate" aria-label="React with celebration" aria-pressed="false">🎉 <span>0</span></button>
+    </div>
+    <div class="comments-heading"><h3>Little notes</h3><span>Spread the joy</span></div>
+    <div id="comments-list" class="comments-list" aria-live="polite"></div>
+    <form id="comment-form" class="comment-form"><label class="visually-hidden" for="comment-input">Write a comment</label><input id="comment-input" type="text" maxlength="280" placeholder="Leave a kind note..." required><button id="comment-button" class="button button-dark" type="submit">Send</button></form>
+    <p id="dialog-status" class="status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="qr-lib.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
